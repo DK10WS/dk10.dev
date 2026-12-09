@@ -35,7 +35,7 @@ headings:
   activity: Activity
 
 hero:
-  avatar: "DK"
+  avatar: "/avatar.jpg"
   eyebrow: "software engineer"
   name:
     - Dhruv
@@ -169,5 +169,5 @@ contact:
       href: "https://resume.dk10.dev"
 
 footer:
-  note: "site is designed by github.com/hridaya2004."
+  note: "site designed by github.com/hridaya2004."
 ---

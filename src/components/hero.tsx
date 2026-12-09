@@ -11,13 +11,23 @@ type HeroProps = {
 };
 
 export function Hero({ hero, theme, paused }: HeroProps) {
+  const hasAvatarImage = /^(?:https?:\/\/|\/|data:image\/)/.test(hero.avatar);
+
   return (
     <section className="hero" aria-labelledby="hero-title">
       <DonutArt theme={theme} paused={paused} />
 
       <p className="eyebrow">
-        <span className="avatar" aria-hidden="true">
-          {hero.avatar}
+        <span className="avatar" aria-hidden={hasAvatarImage ? undefined : "true"}>
+          {hasAvatarImage ? (
+            <img
+              src={hero.avatar}
+              alt={`${hero.name.join(" ")}`}
+              decoding="async"
+            />
+          ) : (
+            hero.avatar
+          )}
         </span>
         <span>* {hero.eyebrow}</span>
       </p>
